@@ -1,0 +1,6 @@
+{
+  "name": "adding-1-and-2-digits",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
+}
