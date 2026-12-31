@@ -1,395 +1,951 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { Volume2, Lightbulb, RotateCcw } from 'lucide-react';
+import { MonsterChefSVG } from './components/MathVisuals';
+import chestGif from './assets/chest.gif';
 
+function useSafeTimeout() {
+  const timerRef = useRef(null);
+
+  useEffect(() => () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+  }, []);
+
+  const schedule = (fn, ms) => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null;
+      fn();
+    }, ms);
+  };
+
+  const cancel = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  return { schedule, cancel };
+}
+
+function SimToolbar({ round, totalRounds, audioId, hintId, hintText, playVoice }) {
+  const [showHint, setShowHint] = useState(false);
+
+  return (
+    <div className="sim-toolbar">
+      <div className="sim-toolbar-row">
+        <span className="sim-round-pill">Round {round + 1} of {totalRounds}</span>
+        <div className="sim-toolbar-actions">
+          <button
+            type="button"
+            className="sim-chip-btn"
+            onClick={() => playVoice(audioId)}
+            aria-label="Replay instructions"
+          >
+            <Volume2 size={16} /> Listen
+          </button>
+          <button
+            type="button"
+            className="sim-chip-btn hint"
+            onClick={() => {
+              const next = !showHint;
+              setShowHint(next);
+              if (next) playVoice(hintId);
+            }}
+            aria-expanded={showHint}
+          >
+            <Lightbulb size={16} /> {showHint ? 'Hide Hint' : 'Hint'}
+          </button>
+        </div>
+      </div>
+      {showHint && (
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="sim-hint-banner"
+        >
+          💡 {hintText}
+        </motion.div>
+      )}
+    </div>
+  );
+}
+
+/* ─── Station 1: Make a Ten Blocks ─── */
 export function SimMakeTen({ onComplete, playVoice }) {
+  const rounds = [
+    { a: 8, b: 5, target: 2 },
+    { a: 9, b: 4, target: 1 },
+  ];
   const [round, setRound] = useState(0);
   const [placed, setPlaced] = useState(0);
   const [answered, setAnswered] = useState(false);
-  const rounds = [{a: 8, b: 5, target: 2}, {a: 9, b: 4, target: 1}];
-  const {a, b, target} = rounds[round];
+  const { schedule, cancel } = useSafeTimeout();
+  const { a, b, target } = rounds[round];
 
-  useEffect(() => { playVoice(`sim_st1_r${round + 1}`); }, [round]);
+  useEffect(() => {
+    playVoice(`sim_st1_r${round + 1}`);
+    return () => cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round, playVoice]);
 
   const handleBlockClick = () => {
-    if (answered) return;
-    if (placed < target) {
-      setPlaced(p => p + 1);
-      if (placed + 1 === target) {
-        setAnswered(true);
-        playVoice("correct");
-        setTimeout(() => {
-           if (round < 1) { setRound(1); setPlaced(0); setAnswered(false); }
-           else { onComplete(); }
-        }, 2500);
-      }
+    if (answered || placed >= target) return;
+    const nextPlaced = placed + 1;
+    setPlaced(nextPlaced);
+    if (nextPlaced === target) {
+      setAnswered(true);
+      playVoice('correct');
+      schedule(() => {
+        if (round < rounds.length - 1) {
+          setRound((r) => r + 1);
+          setPlaced(0);
+          setAnswered(false);
+        } else {
+          onComplete();
+        }
+      }, 2200);
     }
   };
 
   return (
-    <div style={{ textAlign: 'center', width: '100%', padding: '20px' }}>
-      <h2 style={{ fontSize: '2rem', marginBottom: '10px' }}>🧱 Make a Ten Blocks</h2>
-      <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: 30, fontSize: '1.2rem' }}>
-        Tap the red blocks to move them and make a perfect 10! ({a} + {b})
+    <div className="sim-card-inner">
+      <SimToolbar
+        key={`st1-tb-${round}`}
+        round={round}
+        totalRounds={rounds.length}
+        audioId={`sim_st1_r${round + 1}`}
+        hintId="sim_st1_hint"
+        hintText={`The blue box needs ${target} more ${target === 1 ? 'block' : 'blocks'} to make 10. Tap ${target} red ${target === 1 ? 'block' : 'blocks'}!`}
+        playVoice={playVoice}
+      />
+      <h3 className="sim-title">🧱 Make a Ten Blocks</h3>
+      <p className="sim-subtitle">
+        Tap {target} red {target === 1 ? 'block' : 'blocks'} to fill the 10-frame and solve <strong>{a} + {b}</strong>!
       </p>
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', alignItems: 'center', flexWrap: 'wrap' }}>
-         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 50px)', gap: '8px', padding: '15px', background: 'rgba(255,255,255,0.05)', borderRadius: '12px', border: '2px solid #3B82F6' }}>
-            {Array.from({length: 10}).map((_, i) => (
-               <div key={`box1-${i}`} style={{ width: '50px', height: '50px', background: i < a + placed ? (i >= a ? '#EF476F' : '#3B82F6') : 'rgba(255,255,255,0.05)', borderRadius: '8px', transition: 'all 0.3s' }} />
-            ))}
-         </div>
-         <span style={{ fontSize: '3rem', fontWeight: 'bold' }}>+</span>
-         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 50px)', gap: '8px', padding: '15px', background: 'rgba(255,255,255,0.05)', borderRadius: '12px', border: '2px solid #EF476F' }}>
-            {Array.from({length: b}).map((_, i) => (
-               <div key={`box2-${i}`} onClick={i >= b - placed ? undefined : handleBlockClick} style={{ width: '50px', height: '50px', background: i >= b - placed ? 'transparent' : '#EF476F', borderRadius: '8px', cursor: i >= b - placed || answered ? 'default' : 'pointer', border: i >= b - placed ? '2px dashed rgba(239,71,111,0.3)' : 'none', transition: 'all 0.3s' }} />
-            ))}
-         </div>
+
+      <div className="sim-blocks-layout">
+        <div className="sim-frame-box blue">
+          <div className="sim-frame-label">{a + placed} / 10</div>
+          <div className="sim-grid-5">
+            {Array.from({ length: 10 }).map((_, i) => {
+              const isBlue = i < a;
+              const isMoved = i >= a && i < a + placed;
+              return (
+                <motion.div
+                  key={`b1-${i}`}
+                  animate={isMoved ? { scale: [0.6, 1.1, 1] } : {}}
+                  className={`sim-block-cell ${isBlue ? 'blue' : isMoved ? 'red-moved' : 'empty'}`}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        <span className="sim-op">+</span>
+
+        <div className="sim-frame-box red">
+          <div className="sim-frame-label">{b - placed} left</div>
+          <div className="sim-grid-5">
+            {Array.from({ length: b }).map((_, i) => {
+              const isMovedAway = i >= b - placed;
+              const canTap = !isMovedAway && !answered;
+              return (
+                <button
+                  key={`b2-${i}`}
+                  type="button"
+                  onClick={canTap ? handleBlockClick : undefined}
+                  disabled={!canTap}
+                  aria-label={canTap ? 'Move red block to make ten' : 'Moved block'}
+                  className={`sim-block-cell ${isMovedAway ? 'ghost' : 'red-tap'} ${canTap ? 'pulse-hint' : ''}`}
+                />
+              );
+            })}
+          </div>
+        </div>
       </div>
-      {answered && <motion.div initial={{scale:0}} animate={{scale:1}} style={{ marginTop: 30, fontSize: '2rem', color: '#06D6A0', fontWeight: 'black' }}>10 + {b - target} = {a+b}! 🎉</motion.div>}
+
+      <div className="sim-status-row">
+        {answered ? (
+          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="sim-success-banner">
+            10 + {b - target} = {a + b}! 🎉
+          </motion.div>
+        ) : (
+          <div className="sim-helper-pill">
+            Moved {placed} of {target} {target === 1 ? 'block' : 'blocks'}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
+/* ─── Station 2: Number Line Jumps ─── */
 export function SimNumberLine({ onComplete, playVoice }) {
+  const rounds = [
+    { start: 12, jump: 5, target: 17 },
+    { start: 24, jump: 4, target: 28 },
+  ];
   const [round, setRound] = useState(0);
+  const [frogStep, setFrogStep] = useState(0);
   const [jumped, setJumped] = useState(false);
-  const rounds = [{start: 12, jump: 5, target: 17}, {start: 24, jump: 4, target: 28}];
-  const {start, jump, target} = rounds[round];
+  const [wrongVal, setWrongVal] = useState(null);
+  const { schedule, cancel } = useSafeTimeout();
+  const { start, jump, target } = rounds[round];
 
-  useEffect(() => { playVoice(`sim_st2_r${round + 1}`); }, [round]);
+  useEffect(() => {
+    playVoice(`sim_st2_r${round + 1}`);
+    return () => cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round, playVoice]);
 
-  const handleLineClick = (val) => {
+  const handleLineClick = (val, idx) => {
     if (jumped) return;
     if (val === target) {
+      setWrongVal(null);
       setJumped(true);
-      playVoice("correct");
-      setTimeout(() => {
-        if (round < 1) { setRound(1); setJumped(false); }
-        else onComplete();
-      }, 2500);
+      setFrogStep(idx);
+      playVoice('correct');
+      schedule(() => {
+        if (round < rounds.length - 1) {
+          setRound((r) => r + 1);
+          setFrogStep(0);
+          setJumped(false);
+          setWrongVal(null);
+        } else {
+          onComplete();
+        }
+      }, 2200);
     } else {
-      playVoice("wrong");
+      setWrongVal(val);
+      playVoice('wrong');
+      schedule(() => setWrongVal(null), 900);
     }
   };
 
   return (
-    <div style={{ textAlign: 'center', width: '100%', padding: '20px' }}>
-      <h2 style={{ fontSize: '2rem', marginBottom: '10px' }}>🐸 Number Line Jumps</h2>
-      <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: 30, fontSize: '1.2rem' }}>
-        Start at {start}, jump forward {jump}! Tap the number where the frog lands.
+    <div className="sim-card-inner">
+      <SimToolbar
+        key={`st2-tb-${round}`}
+        round={round}
+        totalRounds={rounds.length}
+        audioId={`sim_st2_r${round + 1}`}
+        hintId="sim_st2_hint"
+        hintText={`Start at ${start}. Count forward ${jump} boxes: ${Array.from({ length: jump }, (_, i) => start + i + 1).join(', ')}.`}
+        playVoice={playVoice}
+      />
+      <h3 className="sim-title">🐸 Number Line Jumps</h3>
+      <p className="sim-subtitle">
+        Start at <strong>{start}</strong> and jump forward <strong>{jump}</strong>! Tap where the frog lands.
       </p>
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '5px', marginTop: '60px', position: 'relative' }}>
-         <motion.div animate={{ x: jumped ? jump * 65 : 0, y: jumped ? [0, -50, 0] : 0 }} transition={{ duration: 0.5 }} style={{ position: 'absolute', left: '15px', top: '-40px', fontSize: '2.5rem', zIndex: 10 }}>🐸</motion.div>
-         {Array.from({length: 10}).map((_, i) => {
-           const val = start + i;
-           return (
-             <div key={val} onClick={() => handleLineClick(val)} style={{ width: '60px', height: '60px', background: 'rgba(255,255,255,0.1)', border: '2px solid rgba(255,255,255,0.3)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: 'bold', cursor: 'pointer' }}>
-               {val}
-             </div>
-           );
-         })}
+
+      <div className="sim-nline-scroll">
+        <div className="sim-nline-track">
+          {/* Frog positioned mathematically over cell index using % */}
+          <motion.div
+            className="sim-frog"
+            initial={false}
+            animate={{
+              left: `${((frogStep + 0.5) / 10) * 100}%`,
+              y: jumped ? [0, -34, 0] : 0,
+            }}
+            transition={{ duration: 0.6, ease: 'easeInOut' }}
+            aria-hidden="true"
+          >
+            🐸
+          </motion.div>
+
+          <div className="sim-nline-grid">
+            {Array.from({ length: 10 }).map((_, i) => {
+              const val = start + i;
+              const isStart = i === 0;
+              const isCorrect = jumped && val === target;
+              const isWrong = wrongVal === val;
+              const inJumpRange = jumped && i > 0 && i <= jump;
+              return (
+                <button
+                  key={val}
+                  type="button"
+                  onClick={() => handleLineClick(val, i)}
+                  disabled={jumped}
+                  className={`sim-nline-cell ${isStart ? 'start' : ''} ${inJumpRange ? 'jumped' : ''} ${isCorrect ? 'correct' : ''} ${isWrong ? 'wrong' : ''}`}
+                  aria-label={`Number ${val}`}
+                >
+                  {val}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
-      {jumped && <motion.div initial={{scale:0}} animate={{scale:1}} style={{ marginTop: 40, fontSize: '2rem', color: '#06D6A0', fontWeight: 'black' }}>Landed on {target}! 🎊</motion.div>}
+
+      <div className="sim-status-row">
+        {jumped ? (
+          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="sim-success-banner">
+            {start} + {jump} = {target}! 🎊
+          </motion.div>
+        ) : wrongVal !== null ? (
+          <div className="sim-error-banner">
+            Not {wrongVal}! Count {jump} hops forward from {start}.
+          </div>
+        ) : (
+          <div className="sim-helper-pill">Tap a number box to jump!</div>
+        )}
+      </div>
     </div>
   );
 }
 
+/* ─── Station 3: Doubles Mirror ─── */
 export function SimDoubles({ onComplete, playVoice }) {
+  const rounds = [
+    { val: 6, emoji: '🍎', label: 'apples' },
+    { val: 8, emoji: '🍩', label: 'donuts' },
+  ];
   const [round, setRound] = useState(0);
   const [mirrored, setMirrored] = useState(false);
-  const rounds = [{val: 6, emoji: '🍎'}, {val: 8, emoji: '🍩'}];
-  const {val, emoji} = rounds[round];
+  const { schedule, cancel } = useSafeTimeout();
+  const { val, emoji, label } = rounds[round];
 
-  useEffect(() => { playVoice(`sim_st3_r${round + 1}`); }, [round]);
+  useEffect(() => {
+    playVoice(`sim_st3_r${round + 1}`);
+    return () => cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round, playVoice]);
 
   const handleMirror = () => {
     if (mirrored) return;
     setMirrored(true);
-    playVoice("correct");
-    setTimeout(() => {
-      if (round < 1) { setRound(1); setMirrored(false); }
-      else onComplete();
-    }, 2500);
+    playVoice('correct');
+    schedule(() => {
+      if (round < rounds.length - 1) {
+        setRound((r) => r + 1);
+        setMirrored(false);
+      } else {
+        onComplete();
+      }
+    }, 2400);
   };
 
   return (
-    <div style={{ textAlign: 'center', width: '100%', padding: '20px' }}>
-      <h2 style={{ fontSize: '2rem', marginBottom: '10px' }}>🪞 Doubles Mirror</h2>
-      <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: 30, fontSize: '1.2rem' }}>
-        Tap the mirror to double the {val} {emoji}!
+    <div className="sim-card-inner">
+      <SimToolbar
+        key={`st3-tb-${round}`}
+        round={round}
+        totalRounds={rounds.length}
+        audioId={`sim_st3_r${round + 1}`}
+        hintId="sim_st3_hint"
+        hintText="Tap the glowing blue mirror bar in the center to make an exact twin group!"
+        playVoice={playVoice}
+      />
+      <h3 className="sim-title">🪞 Doubles Mirror</h3>
+      <p className="sim-subtitle">
+        Tap the glowing mirror to double the <strong>{val} {label}</strong>!
       </p>
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '40px' }}>
-         <div style={{ display: 'flex', flexWrap: 'wrap', width: '150px', gap: '10px', justifyContent: 'center', fontSize: '2rem' }}>
-            {Array.from({length: val}).map((_, i) => <span key={`l-${i}`}>{emoji}</span>)}
-         </div>
-         <div onClick={handleMirror} style={{ width: '20px', height: '200px', background: 'linear-gradient(to right, #00f2fe, #4facfe)', borderRadius: '10px', cursor: 'pointer', boxShadow: '0 0 20px #00f2fe' }} />
-         <div style={{ display: 'flex', flexWrap: 'wrap', width: '150px', gap: '10px', justifyContent: 'center', fontSize: '2rem' }}>
-            {mirrored ? Array.from({length: val}).map((_, i) => <motion.span initial={{opacity:0, scale:0}} animate={{opacity:1, scale:1}} transition={{delay: i*0.1}} key={`r-${i}`}>{emoji}</motion.span>) : <span style={{color:'rgba(255,255,255,0.2)'}}>?</span>}
-         </div>
+
+      <div className="sim-doubles-layout">
+        <div className="sim-doubles-box">
+          <div className="sim-frame-label">{val}</div>
+          <div className="sim-emoji-grid">
+            {Array.from({ length: val }).map((_, i) => (
+              <span key={`l-${i}`} className="sim-item-emoji">{emoji}</span>
+            ))}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleMirror}
+          disabled={mirrored}
+          className={`sim-mirror-btn ${!mirrored ? 'pulse-hint' : ''}`}
+          aria-label="Tap mirror to double items"
+        >
+          <span>{mirrored ? '✓' : 'TAP'}</span>
+        </button>
+
+        <div className={`sim-doubles-box ${mirrored ? 'revealed' : ''}`}>
+          <div className="sim-frame-label">{mirrored ? val : '?'}</div>
+          <div className="sim-emoji-grid">
+            {mirrored ? (
+              Array.from({ length: val }).map((_, i) => (
+                <motion.span
+                  key={`r-${i}`}
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: i * 0.06 }}
+                  className="sim-item-emoji"
+                >
+                  {emoji}
+                </motion.span>
+              ))
+            ) : (
+              <span className="sim-placeholder-q">?</span>
+            )}
+          </div>
+        </div>
       </div>
-      {mirrored && <motion.div initial={{scale:0}} animate={{scale:1}} style={{ marginTop: 40, fontSize: '2rem', color: '#06D6A0', fontWeight: 'black' }}>{val} + {val} = {val*2}! ✨</motion.div>}
+
+      <div className="sim-status-row">
+        {mirrored ? (
+          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="sim-success-banner">
+            {val} + {val} = {val * 2}! ✨
+          </motion.div>
+        ) : (
+          <div className="sim-helper-pill">{val} + {val} = ?</div>
+        )}
+      </div>
     </div>
   );
 }
 
+/* ─── Station 4: Balance Scale ─── */
 export function SimBalanceScale({ onComplete, playVoice }) {
+  const rounds = [
+    { left: 14, right1: 10, target: 4, opts: [2, 4, 6] },
+    { left: 25, right1: 20, target: 5, opts: [3, 5, 8] },
+  ];
   const [round, setRound] = useState(0);
-  const [selected, setSelected] = useState(null);
-  const rounds = [{left: 14, right1: 10, target: 4, opts: [2, 4, 6]}, {left: 25, right1: 20, target: 5, opts: [3, 5, 8]}];
-  const {left, right1, target, opts} = rounds[round];
+  const [picked, setPicked] = useState(null);
+  const [solved, setSolved] = useState(false);
+  const { schedule, cancel } = useSafeTimeout();
+  const { left, right1, target, opts } = rounds[round];
 
-  useEffect(() => { playVoice(`sim_st4_r${round + 1}`); }, [round]);
+  useEffect(() => {
+    playVoice(`sim_st4_r${round + 1}`);
+    return () => cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round, playVoice]);
+
+  const rightTotal = right1 + (picked ?? 0);
+  const beamAngle = solved ? 0 : rightTotal < left ? -10 : rightTotal > left ? 10 : 0;
 
   const handleSelect = (val) => {
-    if (selected !== null) return;
+    if (solved) return;
+    setPicked(val);
     if (val === target) {
-      setSelected(val);
-      playVoice("correct");
-      setTimeout(() => {
-        if (round < 1) { setRound(1); setSelected(null); }
-        else onComplete();
-      }, 2500);
+      setSolved(true);
+      playVoice('correct');
+      schedule(() => {
+        if (round < rounds.length - 1) {
+          setRound((r) => r + 1);
+          setPicked(null);
+          setSolved(false);
+        } else {
+          onComplete();
+        }
+      }, 2200);
     } else {
-      playVoice("wrong");
+      playVoice('wrong');
     }
   };
 
   return (
-    <div style={{ textAlign: 'center', width: '100%', padding: '20px' }}>
-      <h2 style={{ fontSize: '2rem', marginBottom: '10px' }}>⚖️ Balance Scale</h2>
-      <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: 30, fontSize: '1.2rem' }}>
-        Make both sides equal! {right1} + ? = {left}
+    <div className="sim-card-inner">
+      <SimToolbar
+        key={`st4-tb-${round}`}
+        round={round}
+        totalRounds={rounds.length}
+        audioId={`sim_st4_r${round + 1}`}
+        hintId="sim_st4_hint"
+        hintText={`Count up from ${right1} to ${left}. How many more do you need?`}
+        playVoice={playVoice}
+      />
+      <h3 className="sim-title">⚖️ Balance Scale</h3>
+      <p className="sim-subtitle">
+        Make both sides equal! <strong>{right1} + ? = {left}</strong>
       </p>
-      <div style={{ position: 'relative', width: '300px', height: '200px', margin: '0 auto' }}>
-         <motion.div animate={{ rotate: selected === target ? 0 : -10 }} style={{ position: 'absolute', top: '50px', left: 0, right: 0, height: '10px', background: '#fff', transformOrigin: 'center' }}>
-            <div style={{ position: 'absolute', left: '-20px', top: '-40px', width: '60px', height: '60px', background: '#EF476F', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: 'bold' }}>{left}</div>
-            <div style={{ position: 'absolute', right: '-20px', top: '-40px', width: '60px', height: '60px', background: '#3B82F6', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: 'bold' }}>{right1} + {selected || '?'}</div>
-         </motion.div>
-         <div style={{ position: 'absolute', bottom: 0, left: '50%', transform: 'translateX(-50%)', width: '0', height: '0', borderLeft: '30px solid transparent', borderRight: '30px solid transparent', borderBottom: '50px solid #FFB703' }} />
+
+      <div className="sim-scale-stage">
+        <motion.div
+          className="sim-scale-beam"
+          animate={{ rotate: beamAngle }}
+          transition={{ type: 'spring', stiffness: 160, damping: 14 }}
+        >
+          <div className="sim-scale-pan left">
+            <span className="sim-pan-val">{left}</span>
+          </div>
+          <div className="sim-scale-pan right">
+            <span className="sim-pan-val">{right1} + {picked ?? '?'}</span>
+          </div>
+        </motion.div>
+        <div className="sim-scale-fulcrum" />
       </div>
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginTop: '30px' }}>
-         {opts.map(o => (
-           <button key={o} onClick={() => handleSelect(o)} style={{ padding: '15px 30px', fontSize: '1.5rem', borderRadius: '12px', background: 'rgba(255,255,255,0.1)', border: '2px solid rgba(255,255,255,0.3)', color: '#fff', cursor: 'pointer', fontWeight: 'bold' }}>{o}</button>
-         ))}
+
+      <div className="sim-choice-row">
+        {opts.map((o) => {
+          const isCorrect = solved && o === target;
+          const isWrong = !solved && picked === o;
+          return (
+            <button
+              key={o}
+              type="button"
+              onClick={() => handleSelect(o)}
+              disabled={solved}
+              className={`sim-choice-btn ${isCorrect ? 'correct' : ''} ${isWrong ? 'wrong' : ''}`}
+            >
+              {o}
+            </button>
+          );
+        })}
       </div>
-      {selected === target && <motion.div initial={{scale:0}} animate={{scale:1}} style={{ marginTop: 20, fontSize: '2rem', color: '#06D6A0', fontWeight: 'black' }}>Perfect Balance! ⚖️</motion.div>}
+
+      <div className="sim-status-row">
+        {solved ? (
+          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="sim-success-banner">
+            Perfect Balance! {right1} + {target} = {left}! ⚖️
+          </motion.div>
+        ) : picked !== null ? (
+          <div className="sim-error-banner">
+            {right1} + {picked} = {rightTotal}, which is {rightTotal < left ? 'too light' : 'too heavy'}! Try again.
+          </div>
+        ) : (
+          <div className="sim-helper-pill">Left side is heavier — add weight to the right!</div>
+        )}
+      </div>
     </div>
   );
 }
 
+/* ─── Station 5: Hidden Addend (interactive prediction + chest reveal!) ─── */
 export function SimHiddenAddend({ onComplete, playVoice }) {
+  const rounds = [
+    { total: 20, visible: 15, hidden: 5, opts: [3, 5, 7] },
+    { total: 35, visible: 30, hidden: 5, opts: [4, 5, 6] },
+  ];
   const [round, setRound] = useState(0);
+  const [picked, setPicked] = useState(null);
   const [opened, setOpened] = useState(false);
-  const rounds = [{total: 20, visible: 15, hidden: 5}, {total: 35, visible: 30, hidden: 5}];
-  const {total, visible, hidden} = rounds[round];
+  const { schedule, cancel } = useSafeTimeout();
+  const { total, visible, hidden, opts } = rounds[round];
 
-  useEffect(() => { playVoice(`sim_st5_r${round + 1}`); }, [round]);
+  useEffect(() => {
+    playVoice(`sim_st5_r${round + 1}`);
+    return () => cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round, playVoice]);
 
-  const handleOpen = () => {
+  const handleGuess = (val) => {
     if (opened) return;
-    setOpened(true);
-    playVoice("correct");
-    setTimeout(() => {
-      if (round < 1) { setRound(1); setOpened(false); }
-      else onComplete();
-    }, 2500);
+    setPicked(val);
+    if (val === hidden) {
+      setOpened(true);
+      playVoice('correct');
+      schedule(() => {
+        if (round < rounds.length - 1) {
+          setRound((r) => r + 1);
+          setPicked(null);
+          setOpened(false);
+        } else {
+          onComplete();
+        }
+      }, 2400);
+    } else {
+      playVoice('wrong');
+    }
   };
 
   return (
-    <div style={{ textAlign: 'center', width: '100%', padding: '20px' }}>
-      <h2 style={{ fontSize: '2rem', marginBottom: '10px' }}>📦 Hidden Addend</h2>
-      <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: 30, fontSize: '1.2rem' }}>
-        There are {total} gems in total. You can see {visible}. Tap the chest to reveal the rest!
+    <div className="sim-card-inner">
+      <SimToolbar
+        key={`st5-tb-${round}`}
+        round={round}
+        totalRounds={rounds.length}
+        audioId={`sim_st5_r${round + 1}`}
+        hintId="sim_st5_hint"
+        hintText={`Start at ${visible} and count forward to ${total}. How many gems are hiding inside?`}
+        playVoice={playVoice}
+      />
+      <h3 className="sim-title">💎 Hidden Addend</h3>
+      <p className="sim-subtitle">
+        There are <strong>{total} gems</strong> in total. You see <strong>{visible}</strong>. How many hide inside the chest?
       </p>
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '30px', fontSize: '3rem', fontWeight: 'bold' }}>
-         <div style={{ background: '#3B82F6', padding: '20px', borderRadius: '16px' }}>{visible}</div>
-         <span>+</span>
-         <div onClick={handleOpen} style={{ background: opened ? '#EF476F' : 'rgba(255,255,255,0.1)', border: '4px dashed rgba(255,255,255,0.3)', padding: '20px', borderRadius: '16px', cursor: 'pointer', width: '120px' }}>
-           {opened ? hidden : '📦'}
-         </div>
-         <span>= {total}</span>
+
+      <div className="sim-hidden-row">
+        <div className="sim-num-badge blue">{visible}</div>
+        <span className="sim-op">+</span>
+        <div className={`sim-chest-box ${opened ? 'opened' : ''}`}>
+          {opened ? (
+            <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="sim-hidden-num">
+              {hidden}
+            </motion.span>
+          ) : (
+            <img src={chestGif} alt="Mystery treasure chest" className="sim-chest-img" />
+          )}
+        </div>
+        <span className="sim-op">=</span>
+        <div className="sim-num-badge gold">{total}</div>
       </div>
-      {opened && <motion.div initial={{scale:0}} animate={{scale:1}} style={{ marginTop: 40, fontSize: '2rem', color: '#06D6A0', fontWeight: 'black' }}>Found the missing {hidden}! 💎</motion.div>}
+
+      <div className="sim-choice-row">
+        {opts.map((o) => {
+          const isCorrect = opened && o === hidden;
+          const isWrong = !opened && picked === o;
+          return (
+            <button
+              key={o}
+              type="button"
+              onClick={() => handleGuess(o)}
+              disabled={opened}
+              className={`sim-choice-btn ${isCorrect ? 'correct' : ''} ${isWrong ? 'wrong' : ''}`}
+            >
+              {o}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="sim-status-row">
+        {opened ? (
+          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="sim-success-banner">
+            You unlocked the chest! {visible} + {hidden} = {total}! 💎
+          </motion.div>
+        ) : picked !== null ? (
+          <div className="sim-error-banner">
+            {visible} + {picked} = {visible + picked}. Try another number to reach {total}!
+          </div>
+        ) : (
+          <div className="sim-helper-pill">Pick a number to unlock the chest!</div>
+        )}
+      </div>
     </div>
   );
 }
 
+/* ─── Station 6: Monster Diner ─── */
 export function SimMonsterDiner({ onComplete, playVoice }) {
+  const rounds = [
+    { a: 42, target: 50, opts: [6, 8, 12] },
+    { a: 63, target: 70, opts: [5, 7, 9] },
+  ];
   const [round, setRound] = useState(0);
+  const [picked, setPicked] = useState(null);
   const [fed, setFed] = useState(false);
-  const rounds = [{a: 42, target: 50, opts: [8, 12, 6]}, {a: 63, target: 70, opts: [7, 5, 9]}];
-  const {a, target, opts} = rounds[round];
+  const { schedule, cancel } = useSafeTimeout();
+  const { a, target, opts } = rounds[round];
 
-  useEffect(() => { playVoice(`sim_st6_r${round + 1}`); }, [round]);
+  useEffect(() => {
+    playVoice(`sim_st6_r${round + 1}`);
+    return () => cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round, playVoice]);
 
   const handleFeed = (val) => {
     if (fed) return;
+    setPicked(val);
     if (a + val === target) {
       setFed(true);
-      playVoice("correct");
-      setTimeout(() => {
-        if (round < 1) { setRound(1); setFed(false); }
-        else onComplete();
-      }, 2500);
+      playVoice('correct');
+      schedule(() => {
+        if (round < rounds.length - 1) {
+          setRound((r) => r + 1);
+          setPicked(null);
+          setFed(false);
+        } else {
+          onComplete();
+        }
+      }, 2200);
     } else {
-      playVoice("wrong");
+      playVoice('wrong');
     }
   };
 
   return (
-    <div style={{ textAlign: 'center', width: '100%', padding: '20px' }}>
-      <h2 style={{ fontSize: '2rem', marginBottom: '10px' }}>👾 Monster Diner</h2>
-      <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: 30, fontSize: '1.2rem' }}>
-        The monster has eaten {a} cookies but wants exactly {target}! Feed it the right amount!
+    <div className="sim-card-inner">
+      <SimToolbar
+        key={`st6-tb-${round}`}
+        round={round}
+        totalRounds={rounds.length}
+        audioId={`sim_st6_r${round + 1}`}
+        hintId="sim_st6_hint"
+        hintText={`Look at the ones digit of ${a} (${a % 10}). How many more make 10 to reach ${target}?`}
+        playVoice={playVoice}
+      />
+      <h3 className="sim-title">🍪 Monster Diner</h3>
+      <p className="sim-subtitle">
+        The monster ate <strong>{a} cookies</strong> and wants exactly <strong>{target}</strong>!
       </p>
-      <div style={{ fontSize: '6rem', margin: '20px 0' }}>{fed ? '😋' : '👾'}</div>
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '20px' }}>
-         {opts.map(o => (
-           <button key={o} onClick={() => handleFeed(o)} style={{ padding: '20px', fontSize: '2rem', borderRadius: '50%', background: '#FFB703', border: 'none', color: '#100b2a', cursor: 'pointer', fontWeight: 'bold', width: '80px', height: '80px' }}>{o}</button>
-         ))}
+
+      <div className="sim-monster-stage">
+        <MonsterChefSVG happy={fed} size={140} />
+        <div className="sim-monster-eq">{a} + {fed ? target - a : '?'} = {target}</div>
       </div>
-      {fed && <motion.div initial={{scale:0}} animate={{scale:1}} style={{ marginTop: 20, fontSize: '2rem', color: '#06D6A0', fontWeight: 'black' }}>Yummy! 🍪</motion.div>}
+
+      <div className="sim-choice-row">
+        {opts.map((o) => {
+          const isCorrect = fed && a + o === target;
+          const isWrong = !fed && picked === o;
+          return (
+            <button
+              key={o}
+              type="button"
+              onClick={() => handleFeed(o)}
+              disabled={fed}
+              className={`sim-cookie-btn ${isCorrect ? 'correct' : ''} ${isWrong ? 'wrong' : ''}`}
+              aria-label={`Feed ${o} cookies`}
+            >
+              <span>🍪</span>
+              <strong>{o}</strong>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="sim-status-row">
+        {fed ? (
+          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="sim-success-banner">
+            Yummy! {a} + {target - a} = {target}! 🍪
+          </motion.div>
+        ) : picked !== null ? (
+          <div className="sim-error-banner">
+            {a} + {picked} = {a + picked}. Try again to make exactly {target}!
+          </div>
+        ) : (
+          <div className="sim-helper-pill">Tap the right cookie plate!</div>
+        )}
+      </div>
     </div>
   );
 }
 
+/* ─── Station 7: Base Ten Blocks (Splitting Numbers) ─── */
 export function SimSplitting({ onComplete, playVoice }) {
+  const rounds = [
+    { val: 35, tens: 3, ones: 5 },
+    { val: 52, tens: 5, ones: 2 },
+  ];
   const [round, setRound] = useState(0);
   const [tensAdded, setTensAdded] = useState(0);
   const [onesAdded, setOnesAdded] = useState(0);
   const [done, setDone] = useState(false);
-  const rounds = [{val: 35, tens: 3, ones: 5}, {val: 52, tens: 5, ones: 2}];
-  const {val, tens, ones} = rounds[round];
+  const [tooHighMsg, setTooHighMsg] = useState('');
+  const { schedule, cancel } = useSafeTimeout();
+  const { val, tens, ones } = rounds[round];
+  const currentTotal = tensAdded * 10 + onesAdded;
 
-  useEffect(() => { playVoice(`sim_st7_r${round + 1}`); }, [round]);
+  useEffect(() => {
+    playVoice(`sim_st7_r${round + 1}`);
+    return () => cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round, playVoice]);
 
-  const handleAddTen = () => {
-    if (done) return;
-    const newTens = tensAdded + 1;
-    setTensAdded(newTens);
-    checkComplete(newTens, onesAdded);
-  };
-
-  const handleAddOne = () => {
-    if (done) return;
-    const newOnes = onesAdded + 1;
-    setOnesAdded(newOnes);
-    checkComplete(tensAdded, newOnes);
-  };
-  
   const checkComplete = (t, o) => {
     if (t === tens && o === ones) {
-       setDone(true);
-       playVoice("correct");
-       setTimeout(() => {
-          if (round < 1) { setRound(1); setTensAdded(0); setOnesAdded(0); setDone(false); }
-          else onComplete();
-       }, 3000);
+      setTooHighMsg('');
+      setDone(true);
+      playVoice('correct');
+      schedule(() => {
+        if (round < rounds.length - 1) {
+          setRound((r) => r + 1);
+          setTensAdded(0);
+          setOnesAdded(0);
+          setDone(false);
+          setTooHighMsg('');
+        } else {
+          onComplete();
+        }
+      }, 2400);
     } else if (t > tens || o > ones) {
-       playVoice("wrong");
-       // reset
-       setTimeout(() => { setTensAdded(0); setOnesAdded(0); }, 500);
+      playVoice('wrong');
+      if (t > tens) setTooHighMsg(`Too many tens! ${val} only needs ${tens} tens.`);
+      else setTooHighMsg(`Too many ones! ${val} only needs ${ones} ones.`);
+    } else {
+      setTooHighMsg('');
     }
-  }
+  };
+
+  const adjust = (dt, do_) => {
+    if (done) return;
+    const nt = Math.max(0, Math.min(9, tensAdded + dt));
+    const no = Math.max(0, Math.min(9, onesAdded + do_));
+    setTensAdded(nt);
+    setOnesAdded(no);
+    checkComplete(nt, no);
+  };
 
   return (
-    <div style={{ textAlign: 'center', width: '100%', padding: '20px' }}>
-      <h2 style={{ fontSize: '2rem', marginBottom: '10px' }}>🏢 Base Ten Blocks</h2>
-      <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: 30, fontSize: '1.2rem' }}>
-        Make the number <span style={{ color: '#06D6A0', fontWeight: 'bold' }}>{val}</span> by adding Tens and Ones!
+    <div className="sim-card-inner">
+      <SimToolbar
+        key={`st7-tb-${round}`}
+        round={round}
+        totalRounds={rounds.length}
+        audioId={`sim_st7_r${round + 1}`}
+        hintId="sim_st7_hint"
+        hintText={`${val} has ${tens} tens (${tens * 10}) and ${ones} ones (${ones}). Use +10 and +1 to build it!`}
+        playVoice={playVoice}
+      />
+      <h3 className="sim-title">🏢 Base Ten Blocks</h3>
+      <p className="sim-subtitle">
+        Build the number <strong className="text-emerald-400">{val}</strong> by tapping Tens (+10) and Ones (+1)!
       </p>
-      
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '30px', marginBottom: '40px' }}>
-         <button onClick={handleAddTen} style={{ background: '#3B82F6', padding: '15px 30px', borderRadius: '12px', color: 'white', fontWeight: 'bold', border: 'none', cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-           <div style={{ width: '15px', height: '60px', background: 'rgba(255,255,255,0.4)', borderRadius: '4px' }} />
-           +10
-         </button>
-         <button onClick={handleAddOne} style={{ background: '#EF476F', padding: '15px 30px', borderRadius: '12px', color: 'white', fontWeight: 'bold', border: 'none', cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-           <div style={{ width: '20px', height: '20px', background: 'rgba(255,255,255,0.4)', borderRadius: '4px' }} />
-           +1
-         </button>
+
+      <div className="sim-b10-controls">
+        <div className="sim-b10-btn-group">
+          <button type="button" className="sim-b10-btn ten" onClick={() => adjust(1, 0)} disabled={done || tensAdded >= 9}>
+            +10
+          </button>
+          <button type="button" className="sim-b10-undo" onClick={() => adjust(-1, 0)} disabled={done || tensAdded === 0} aria-label="Remove one ten">
+            −10
+          </button>
+        </div>
+        <div className="sim-b10-btn-group">
+          <button type="button" className="sim-b10-btn one" onClick={() => adjust(0, 1)} disabled={done || onesAdded >= 9}>
+            +1
+          </button>
+          <button type="button" className="sim-b10-undo" onClick={() => adjust(0, -1)} disabled={done || onesAdded === 0} aria-label="Remove one unit">
+            −1
+          </button>
+        </div>
+        <button
+          type="button"
+          className="sim-chip-btn"
+          onClick={() => { if (!done) { setTensAdded(0); setOnesAdded(0); setTooHighMsg(''); } }}
+          disabled={done || (tensAdded === 0 && onesAdded === 0)}
+        >
+          <RotateCcw size={15} /> Clear
+        </button>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '40px', minHeight: '150px' }}>
-         <div style={{ display: 'flex', gap: '5px' }}>
-           {Array.from({length: tensAdded}).map((_, i) => (
-             <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} key={`t-${i}`} style={{ width: '20px', height: '120px', background: '#3B82F6', borderRadius: '6px', border: '2px solid rgba(255,255,255,0.3)' }} />
-           ))}
-         </div>
-         <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', width: '100px', alignContent: 'flex-start' }}>
-           {Array.from({length: onesAdded}).map((_, i) => (
-             <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} key={`o-${i}`} style={{ width: '25px', height: '25px', background: '#EF476F', borderRadius: '6px', border: '2px solid rgba(255,255,255,0.3)' }} />
-           ))}
-         </div>
-      </div>
-      
-      <div style={{ marginTop: '20px', fontSize: '2rem', fontWeight: 'bold', color: 'white' }}>
-         Current: {tensAdded * 10 + onesAdded}
+      <div className="sim-b10-stage">
+        <div className="sim-b10-zone">
+          <div className="sim-frame-label">Tens: {tensAdded} ({tensAdded * 10})</div>
+          <div className="sim-rods-area">
+            {Array.from({ length: tensAdded }).map((_, i) => (
+              <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} key={`t-${i}`} className="sim-ten-rod" />
+            ))}
+          </div>
+        </div>
+        <div className="sim-b10-zone">
+          <div className="sim-frame-label">Ones: {onesAdded}</div>
+          <div className="sim-cubes-area">
+            {Array.from({ length: onesAdded }).map((_, i) => (
+              <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} key={`o-${i}`} className="sim-one-cube" />
+            ))}
+          </div>
+        </div>
       </div>
 
-      {done && <motion.div initial={{scale:0}} animate={{scale:1}} style={{ marginTop: 20, fontSize: '2rem', color: '#06D6A0', fontWeight: 'black' }}>Perfectly built {val}! 🏢</motion.div>}
+      <div className="sim-current-readout">
+        {tensAdded * 10} + {onesAdded} = <strong>{currentTotal}</strong>
+      </div>
+
+      <div className="sim-status-row">
+        {done ? (
+          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="sim-success-banner">
+            Perfectly built {val}! 🏢
+          </motion.div>
+        ) : tooHighMsg ? (
+          <div className="sim-error-banner">{tooHighMsg}</div>
+        ) : (
+          <div className="sim-helper-pill">Target: {val}</div>
+        )}
+      </div>
     </div>
   );
 }
 
+/* ─── Station 8: Ten Frames (Make a Ten) ─── */
 export function SimMagicalChest({ onComplete, playVoice }) {
+  const rounds = [
+    { a: 8, b: 6, total: 14 },
+    { a: 9, b: 5, total: 14 },
+  ];
   const [round, setRound] = useState(0);
   const [moved, setMoved] = useState(0);
   const [done, setDone] = useState(false);
-  const rounds = [{a: 8, b: 6, total: 14}, {a: 9, b: 5, total: 14}];
-  const {a, b, total} = rounds[round];
-
+  const { schedule, cancel } = useSafeTimeout();
+  const { a, b, total } = rounds[round];
   const neededToTen = 10 - a;
 
-  useEffect(() => { playVoice(`sim_st8_r${round + 1}`); }, [round]);
+  useEffect(() => {
+    playVoice(`sim_st8_r${round + 1}`);
+    return () => cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round, playVoice]);
 
   const handleTapToMove = () => {
-    if (done) return;
-    if (moved < neededToTen) {
-       setMoved(m => m + 1);
-       if (moved + 1 === neededToTen) {
-          setDone(true);
-          playVoice("correct");
-          setTimeout(() => {
-             if (round < 1) { setRound(1); setMoved(0); setDone(false); }
-             else onComplete();
-          }, 3500);
-       }
+    if (done || moved >= neededToTen) return;
+    const nextMoved = moved + 1;
+    setMoved(nextMoved);
+    if (nextMoved === neededToTen) {
+      setDone(true);
+      playVoice('correct');
+      schedule(() => {
+        if (round < rounds.length - 1) {
+          setRound((r) => r + 1);
+          setMoved(0);
+          setDone(false);
+        } else {
+          onComplete();
+        }
+      }, 2600);
     }
   };
 
   return (
-    <div style={{ textAlign: 'center', width: '100%', padding: '20px' }}>
-      <h2 style={{ fontSize: '2rem', marginBottom: '10px' }}>🔟 Ten Frames</h2>
-      <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: 20, fontSize: '1.2rem' }}>
-        Fill the ten frame to Make a Ten! ({a} + {b})
+    <div className="sim-card-inner">
+      <SimToolbar
+        key={`st8-tb-${round}`}
+        round={round}
+        totalRounds={rounds.length}
+        audioId={`sim_st8_r${round + 1}`}
+        hintId="sim_st8_hint"
+        hintText={`Tap the ${neededToTen} glowing empty ${neededToTen === 1 ? 'slot' : 'slots'} in the first frame to borrow from ${b} and make 10!`}
+        playVoice={playVoice}
+      />
+      <h3 className="sim-title">🔟 Ten Frames</h3>
+      <p className="sim-subtitle">
+        Fill the first frame to Make a Ten! Solve <strong>{a} + {b}</strong>
       </p>
-      
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '30px', alignItems: 'center' }}>
-         {/* Frame 1 */}
-         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 50px)', gridTemplateRows: 'repeat(2, 50px)', gap: '4px', background: 'rgba(255,255,255,0.1)', padding: '10px', borderRadius: '12px' }}>
-            {Array.from({length: 10}).map((_, i) => (
-               <div key={`f1-${i}`} onClick={i >= a && i < a + neededToTen ? handleTapToMove : undefined} style={{ border: '2px solid rgba(255,255,255,0.2)', borderRadius: '50%', background: i < a + moved ? '#3B82F6' : (i < a + neededToTen ? 'rgba(59,130,246,0.1)' : 'transparent'), cursor: i >= a && i < a + neededToTen ? 'pointer' : 'default', transition: 'background 0.3s' }} />
-            ))}
-         </div>
-         
-         <span style={{ fontSize: '3rem', fontWeight: 'bold' }}>+</span>
-         
-         {/* Frame 2 */}
-         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 50px)', gridTemplateRows: 'repeat(2, 50px)', gap: '4px', background: 'rgba(255,255,255,0.1)', padding: '10px', borderRadius: '12px' }}>
-            {Array.from({length: 10}).map((_, i) => (
-               <div key={`f2-${i}`} style={{ border: '2px solid rgba(255,255,255,0.2)', borderRadius: '50%', background: i >= moved && i < b ? '#EF476F' : 'transparent', transition: 'background 0.3s' }} />
-            ))}
-         </div>
-      </div>
-      
-      <div style={{ marginTop: '20px', fontSize: '1.2rem', color: '#FFB703' }}>Tap the empty slots in the first frame to move dots!</div>
 
-      {done && (
-         <motion.div initial={{scale:0}} animate={{scale:1}} style={{ marginTop: 20, fontSize: '2rem', color: '#06D6A0', fontWeight: 'black', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <span>10 + {b - neededToTen} = {total}! 🌟</span>
-            <span style={{ fontSize: '1.2rem', color: '#fff', marginTop: '5px' }}>Making a ten makes adding easy!</span>
-         </motion.div>
-      )}
+      <div className="sim-blocks-layout">
+        <div className={`sim-frame-box blue ${done ? 'complete' : ''}`}>
+          <div className="sim-frame-label">{a + moved} / 10</div>
+          <div className="sim-grid-5">
+            {Array.from({ length: 10 }).map((_, i) => {
+              const isOriginal = i < a;
+              const isFilledMoved = i >= a && i < a + moved;
+              const isTargetSlot = i >= a + moved && i < a + neededToTen;
+              return (
+                <button
+                  key={`f1-${i}`}
+                  type="button"
+                  onClick={isTargetSlot ? handleTapToMove : undefined}
+                  disabled={!isTargetSlot}
+                  aria-label={isTargetSlot ? 'Tap empty circle to move dot' : 'Ten frame slot'}
+                  className={`sim-dot-cell ${isOriginal ? 'blue' : isFilledMoved ? 'pink-moved' : isTargetSlot ? 'target pulse-hint' : 'empty'}`}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        <span className="sim-op">+</span>
+
+        <div className="sim-frame-box red">
+          <div className="sim-frame-label">{b - moved} left</div>
+          <div className="sim-grid-5">
+            {Array.from({ length: 10 }).map((_, i) => {
+              const hasRed = i < b - moved;
+              return (
+                <div key={`f2-${i}`} className={`sim-dot-cell ${hasRed ? 'pink' : 'empty'}`} />
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="sim-status-row">
+        {done ? (
+          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="sim-success-banner">
+            10 + {b - neededToTen} = {total}! 🌟
+          </motion.div>
+        ) : (
+          <div className="sim-helper-pill">
+            Tap the glowing empty circle{neededToTen - moved === 1 ? '' : 's'} ({neededToTen - moved} left)!
+          </div>
+        )}
+      </div>
     </div>
   );
 }

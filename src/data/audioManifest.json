@@ -1,0 +1,1232 @@
+[
+  {
+    "id": "welcome",
+    "text": "Welcome to Adding 1-Digit and 2-Digit Numbers! Join Leo the Lion to learn amazing addition strategies and solve problems super fast in your head!",
+    "category": "phase"
+  },
+  {
+    "id": "wonder_question",
+    "text": "The Magic Stones Mystery! Look closely at the magic stones: nineteen blue stones, and six red stones. How can we add them together super fast in our head?",
+    "category": "phase"
+  },
+  {
+    "id": "wonder_reveal",
+    "text": "We can Make a Twenty! Move one red stone to the nineteen blue stones to make a full twenty. Now we have five red stones left. Twenty plus five equals twenty-five!",
+    "category": "phase"
+  },
+  {
+    "id": "story_0",
+    "text": "Leo the Lion is practicing for the Grand Addition Tournament! He wants to solve addition problems super fast in his head.",
+    "category": "phase"
+  },
+  {
+    "id": "story_1",
+    "text": "First strategy: Doubles! When you add two of the same number, just double it! Six blue gems plus six blue gems equals twelve gems right away!",
+    "category": "phase"
+  },
+  {
+    "id": "story_2",
+    "text": "Next is the Make a Ten trick! To add eight green gems and five pink gems, move two pink gems to the eight to make a perfect ten!",
+    "category": "phase"
+  },
+  {
+    "id": "story_3",
+    "text": "Now Leo has a full ten and three pink gems left over. Ten plus three equals thirteen! Hooray, Leo is an Addition Master!",
+    "category": "phase"
+  },
+  {
+    "id": "reflect_prompt",
+    "text": "Case closed! Leo the Lion wants to know: What is your favorite addition strategy, and how did it help you solve problems faster?",
+    "category": "phase"
+  },
+  {
+    "id": "reflect_saved",
+    "text": "Great job! Your detective journal is saved. You are an Addition Champion!",
+    "category": "phase"
+  },
+  {
+    "id": "correct",
+    "text": "Awesome job! That is correct!",
+    "category": "phase"
+  },
+  {
+    "id": "wrong",
+    "text": "Good try! Tap the hint button or try another answer.",
+    "category": "phase"
+  },
+  {
+    "id": "world_complete",
+    "text": "Hooray! You completed this world and earned your stars!",
+    "category": "phase"
+  },
+  {
+    "id": "sim_st1_r1",
+    "text": "Station 1: Make a Ten Blocks. You have eight blue blocks and five red blocks. Tap the red blocks to move two of them and fill the ten frame!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st1_r2",
+    "text": "Round two! You have nine blue blocks and four red blocks. Tap a red block to move one over and make a full ten!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st1_hint",
+    "text": "Count the empty slots in the blue box. Tap that many red blocks to make ten, then add the leftover red blocks!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st2_r1",
+    "text": "Station 2: Number Line Jumps. Start at twelve and jump forward five steps. Tap the number where the frog lands!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st2_r2",
+    "text": "Round two! Start at twenty-four and jump forward four steps. Tap the number where the frog lands!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st2_hint",
+    "text": "Count forward one hop at a time from the frog starting number!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st3_r1",
+    "text": "Station 3: Doubles Mirror. There are six apples on the left. Tap the glowing mirror to double them and find six plus six!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st3_r2",
+    "text": "Round two! There are eight donuts on the left. Tap the glowing mirror to double them and find eight plus eight!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st3_hint",
+    "text": "Tap the glowing blue mirror in the middle to make an exact twin group on the right side!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st4_r1",
+    "text": "Station 4: Balance Scale. The left side weighs fourteen. The right side has ten. Choose the missing number to make both sides equal!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st4_r2",
+    "text": "Round two! The left side weighs twenty-five. The right side has twenty. Choose the missing number to balance the scale!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st4_hint",
+    "text": "Count up from the number on the right until you reach the number on the left!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st5_r1",
+    "text": "Station 5: Hidden Addend. There are twenty gems in total, and you can see fifteen. Pick how many gems are hiding inside the treasure chest!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st5_r2",
+    "text": "Round two! There are thirty-five gems in total, and you can see thirty. Pick how many gems are hiding inside the treasure chest!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st5_hint",
+    "text": "Start at the number you can see and count up to the total. That number is hiding in the chest!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st6_r1",
+    "text": "Station 6: Monster Diner. Our friendly monster ate forty-two cookies and wants fifty in total. Tap the cookie plate that reaches fifty!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st6_r2",
+    "text": "Round two! The monster ate sixty-three cookies and wants seventy in total. Tap the cookie plate that reaches seventy!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st6_hint",
+    "text": "Think of number bonds to ten! Look at the ones digit and see how many more make the next ten.",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st7_r1",
+    "text": "Station 7: Base Ten Blocks. Build the number thirty-five by tapping the plus ten and plus one buttons!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st7_r2",
+    "text": "Round two! Build the number fifty-two by tapping the plus ten and plus one buttons!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st7_hint",
+    "text": "The first digit tells you how many tens rods to add, and the second digit tells you how many ones cubes to add!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st8_r1",
+    "text": "Station 8: Ten Frames. Let us solve eight plus six! Tap the empty glowing slots in the first frame to move dots from the second frame and make ten!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st8_r2",
+    "text": "Round two! Let us solve nine plus five! Tap the empty glowing slot in the first frame to move a dot over and make ten!",
+    "category": "simulation"
+  },
+  {
+    "id": "sim_st8_hint",
+    "text": "Fill the empty circles in the first frame to make a full ten, then count how many red dots are left!",
+    "category": "simulation"
+  },
+  {
+    "id": "world_1",
+    "text": "World 1: Counting On Meadow! Let us practice easy two-digit plus one-digit additions by counting on!",
+    "category": "world"
+  },
+  {
+    "id": "w1_q1",
+    "text": "Question 1. What is 10 plus 4?",
+    "category": "question"
+  },
+  {
+    "id": "w1_q1_hint",
+    "text": "Hint: Keep the 1 ten, which is 10. Add the ones: 0 plus 4 equals 4. Now put 10 and 4 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w1_q2",
+    "text": "Question 2. Find the sum of 11 and 5.",
+    "category": "question"
+  },
+  {
+    "id": "w1_q2_hint",
+    "text": "Hint: Keep the 1 ten, which is 10. Add the ones: 1 plus 5 equals 6. Now put 10 and 6 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w1_q3",
+    "text": "Question 3. What is 12 plus 3?",
+    "category": "question"
+  },
+  {
+    "id": "w1_q3_hint",
+    "text": "Hint: Keep the 1 ten, which is 10. Add the ones: 2 plus 3 equals 5. Now put 10 and 5 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w1_q4",
+    "text": "Question 4. Combine 13 and 6.",
+    "category": "question"
+  },
+  {
+    "id": "w1_q4_hint",
+    "text": "Hint: Keep the 1 ten, which is 10. Add the ones: 3 plus 6 equals 9. Now put 10 and 9 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w1_q5",
+    "text": "Question 5. What is 14 plus 2?",
+    "category": "question"
+  },
+  {
+    "id": "w1_q5_hint",
+    "text": "Hint: Keep the 1 ten, which is 10. Add the ones: 4 plus 2 equals 6. Now put 10 and 6 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w1_q6",
+    "text": "Question 6. Find the sum of 15 and 4.",
+    "category": "question"
+  },
+  {
+    "id": "w1_q6_hint",
+    "text": "Hint: Keep the 1 ten, which is 10. Add the ones: 5 plus 4 equals 9. Now put 10 and 9 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w1_q7",
+    "text": "Question 7. What is 16 plus 3?",
+    "category": "question"
+  },
+  {
+    "id": "w1_q7_hint",
+    "text": "Hint: Keep the 1 ten, which is 10. Add the ones: 6 plus 3 equals 9. Now put 10 and 9 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w1_q8",
+    "text": "Question 8. Combine 20 and 7.",
+    "category": "question"
+  },
+  {
+    "id": "w1_q8_hint",
+    "text": "Hint: Keep the 2 tens, which is 20. Add the ones: 0 plus 7 equals 7. Now put 20 and 7 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w1_q9",
+    "text": "Question 9. What is 21 plus 5?",
+    "category": "question"
+  },
+  {
+    "id": "w1_q9_hint",
+    "text": "Hint: Keep the 2 tens, which is 20. Add the ones: 1 plus 5 equals 6. Now put 20 and 6 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w1_q10",
+    "text": "Question 10. Find the sum of 22 and 6.",
+    "category": "question"
+  },
+  {
+    "id": "w1_q10_hint",
+    "text": "Hint: Keep the 2 tens, which is 20. Add the ones: 2 plus 6 equals 8. Now put 20 and 8 together!",
+    "category": "hint"
+  },
+  {
+    "id": "world_2",
+    "text": "World 2: Sunny Tens Trail! Keep the tens safe and add the ones digits together!",
+    "category": "world"
+  },
+  {
+    "id": "w2_q1",
+    "text": "Question 1. What is 23 plus 4?",
+    "category": "question"
+  },
+  {
+    "id": "w2_q1_hint",
+    "text": "Hint: Keep the 2 tens, which is 20. Add the ones: 3 plus 4 equals 7. Now put 20 and 7 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w2_q2",
+    "text": "Question 2. Find the sum of 24 and 5.",
+    "category": "question"
+  },
+  {
+    "id": "w2_q2_hint",
+    "text": "Hint: Keep the 2 tens, which is 20. Add the ones: 4 plus 5 equals 9. Now put 20 and 9 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w2_q3",
+    "text": "Question 3. Combine 30 and 8.",
+    "category": "question"
+  },
+  {
+    "id": "w2_q3_hint",
+    "text": "Hint: Keep the 3 tens, which is 30. Add the ones: 0 plus 8 equals 8. Now put 30 and 8 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w2_q4",
+    "text": "Question 4. What is 31 plus 7?",
+    "category": "question"
+  },
+  {
+    "id": "w2_q4_hint",
+    "text": "Hint: Keep the 3 tens, which is 30. Add the ones: 1 plus 7 equals 8. Now put 30 and 8 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w2_q5",
+    "text": "Question 5. Find the sum of 32 and 5.",
+    "category": "question"
+  },
+  {
+    "id": "w2_q5_hint",
+    "text": "Hint: Keep the 3 tens, which is 30. Add the ones: 2 plus 5 equals 7. Now put 30 and 7 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w2_q6",
+    "text": "Question 6. Combine 34 and 4.",
+    "category": "question"
+  },
+  {
+    "id": "w2_q6_hint",
+    "text": "Hint: Keep the 3 tens, which is 30. Add the ones: 4 plus 4 equals 8. Now put 30 and 8 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w2_q7",
+    "text": "Question 7. What is 40 plus 6?",
+    "category": "question"
+  },
+  {
+    "id": "w2_q7_hint",
+    "text": "Hint: Keep the 4 tens, which is 40. Add the ones: 0 plus 6 equals 6. Now put 40 and 6 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w2_q8",
+    "text": "Question 8. Find the sum of 42 and 7.",
+    "category": "question"
+  },
+  {
+    "id": "w2_q8_hint",
+    "text": "Hint: Keep the 4 tens, which is 40. Add the ones: 2 plus 7 equals 9. Now put 40 and 9 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w2_q9",
+    "text": "Question 9. Combine 43 and 5.",
+    "category": "question"
+  },
+  {
+    "id": "w2_q9_hint",
+    "text": "Hint: Keep the 4 tens, which is 40. Add the ones: 3 plus 5 equals 8. Now put 40 and 8 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w2_q10",
+    "text": "Question 10. What is 51 plus 8?",
+    "category": "question"
+  },
+  {
+    "id": "w2_q10_hint",
+    "text": "Hint: Keep the 5 tens, which is 50. Add the ones: 1 plus 8 equals 9. Now put 50 and 9 together!",
+    "category": "hint"
+  },
+  {
+    "id": "world_3",
+    "text": "World 3: Mighty Ones Jungle! Tackle bigger numbers up to ninety-nine without regrouping!",
+    "category": "world"
+  },
+  {
+    "id": "w3_q1",
+    "text": "Question 1. What is 52 plus 6?",
+    "category": "question"
+  },
+  {
+    "id": "w3_q1_hint",
+    "text": "Hint: Keep the 5 tens, which is 50. Add the ones: 2 plus 6 equals 8. Now put 50 and 8 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w3_q2",
+    "text": "Question 2. Find the sum of 54 and 4.",
+    "category": "question"
+  },
+  {
+    "id": "w3_q2_hint",
+    "text": "Hint: Keep the 5 tens, which is 50. Add the ones: 4 plus 4 equals 8. Now put 50 and 8 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w3_q3",
+    "text": "Question 3. Combine 61 and 8.",
+    "category": "question"
+  },
+  {
+    "id": "w3_q3_hint",
+    "text": "Hint: Keep the 6 tens, which is 60. Add the ones: 1 plus 8 equals 9. Now put 60 and 9 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w3_q4",
+    "text": "Question 4. What is 63 plus 5?",
+    "category": "question"
+  },
+  {
+    "id": "w3_q4_hint",
+    "text": "Hint: Keep the 6 tens, which is 60. Add the ones: 3 plus 5 equals 8. Now put 60 and 8 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w3_q5",
+    "text": "Question 5. Find the sum of 70 and 9.",
+    "category": "question"
+  },
+  {
+    "id": "w3_q5_hint",
+    "text": "Hint: Keep the 7 tens, which is 70. Add the ones: 0 plus 9 equals 9. Now put 70 and 9 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w3_q6",
+    "text": "Question 6. Combine 72 and 6.",
+    "category": "question"
+  },
+  {
+    "id": "w3_q6_hint",
+    "text": "Hint: Keep the 7 tens, which is 70. Add the ones: 2 plus 6 equals 8. Now put 70 and 8 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w3_q7",
+    "text": "Question 7. What is 75 plus 4?",
+    "category": "question"
+  },
+  {
+    "id": "w3_q7_hint",
+    "text": "Hint: Keep the 7 tens, which is 70. Add the ones: 5 plus 4 equals 9. Now put 70 and 9 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w3_q8",
+    "text": "Question 8. Find the sum of 81 and 7.",
+    "category": "question"
+  },
+  {
+    "id": "w3_q8_hint",
+    "text": "Hint: Keep the 8 tens, which is 80. Add the ones: 1 plus 7 equals 8. Now put 80 and 8 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w3_q9",
+    "text": "Question 9. Combine 84 and 5.",
+    "category": "question"
+  },
+  {
+    "id": "w3_q9_hint",
+    "text": "Hint: Keep the 8 tens, which is 80. Add the ones: 4 plus 5 equals 9. Now put 80 and 9 together!",
+    "category": "hint"
+  },
+  {
+    "id": "w3_q10",
+    "text": "Question 10. What is 92 plus 6?",
+    "category": "question"
+  },
+  {
+    "id": "w3_q10_hint",
+    "text": "Hint: Keep the 9 tens, which is 90. Add the ones: 2 plus 6 equals 8. Now put 90 and 8 together!",
+    "category": "hint"
+  },
+  {
+    "id": "world_4",
+    "text": "World 4: Make-a-Ten Lagoon! Use number bonds to ten to reach friendly round numbers like twenty, thirty, and fifty!",
+    "category": "world"
+  },
+  {
+    "id": "w4_q1",
+    "text": "Question 1. Make a ten to solve 17 plus 3.",
+    "category": "question"
+  },
+  {
+    "id": "w4_q1_hint",
+    "text": "Hint: Look at the ones place. 7 plus 3 equals ten! Combine 10 and ten to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w4_q2",
+    "text": "Question 2. Make a ten to solve 18 plus 2.",
+    "category": "question"
+  },
+  {
+    "id": "w4_q2_hint",
+    "text": "Hint: Look at the ones place. 8 plus 2 equals ten! Combine 10 and ten to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w4_q3",
+    "text": "Question 3. Make a ten to solve 26 plus 4.",
+    "category": "question"
+  },
+  {
+    "id": "w4_q3_hint",
+    "text": "Hint: Look at the ones place. 6 plus 4 equals ten! Combine 20 and ten to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w4_q4",
+    "text": "Question 4. Make a ten to solve 29 plus 1.",
+    "category": "question"
+  },
+  {
+    "id": "w4_q4_hint",
+    "text": "Hint: Look at the ones place. 9 plus 1 equals ten! Combine 20 and ten to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w4_q5",
+    "text": "Question 5. Make a ten to solve 35 plus 5.",
+    "category": "question"
+  },
+  {
+    "id": "w4_q5_hint",
+    "text": "Hint: Look at the ones place. 5 plus 5 equals ten! Combine 30 and ten to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w4_q6",
+    "text": "Question 6. Make a ten to solve 44 plus 6.",
+    "category": "question"
+  },
+  {
+    "id": "w4_q6_hint",
+    "text": "Hint: Look at the ones place. 4 plus 6 equals ten! Combine 40 and ten to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w4_q7",
+    "text": "Question 7. Make a ten to solve 53 plus 7.",
+    "category": "question"
+  },
+  {
+    "id": "w4_q7_hint",
+    "text": "Hint: Look at the ones place. 3 plus 7 equals ten! Combine 50 and ten to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w4_q8",
+    "text": "Question 8. Make a ten to solve 62 plus 8.",
+    "category": "question"
+  },
+  {
+    "id": "w4_q8_hint",
+    "text": "Hint: Look at the ones place. 2 plus 8 equals ten! Combine 60 and ten to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w4_q9",
+    "text": "Question 9. Make a ten to solve 71 plus 9.",
+    "category": "question"
+  },
+  {
+    "id": "w4_q9_hint",
+    "text": "Hint: Look at the ones place. 1 plus 9 equals ten! Combine 70 and ten to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w4_q10",
+    "text": "Question 10. Make a ten to solve 85 plus 5.",
+    "category": "question"
+  },
+  {
+    "id": "w4_q10_hint",
+    "text": "Hint: Look at the ones place. 5 plus 5 equals ten! Combine 80 and ten to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "world_5",
+    "text": "World 5: Doubles Peak! When both numbers match, double them super fast in your head!",
+    "category": "world"
+  },
+  {
+    "id": "w5_q1",
+    "text": "Question 1. What is the double of 6? That is 6 plus 6.",
+    "category": "question"
+  },
+  {
+    "id": "w5_q1_hint",
+    "text": "Hint: Think of two equal groups of 6. Count them all together!",
+    "category": "hint"
+  },
+  {
+    "id": "w5_q2",
+    "text": "Question 2. What is the double of 7? That is 7 plus 7.",
+    "category": "question"
+  },
+  {
+    "id": "w5_q2_hint",
+    "text": "Hint: Think of two equal groups of 7. Count them all together!",
+    "category": "hint"
+  },
+  {
+    "id": "w5_q3",
+    "text": "Question 3. What is the double of 8? That is 8 plus 8.",
+    "category": "question"
+  },
+  {
+    "id": "w5_q3_hint",
+    "text": "Hint: Think of two equal groups of 8. Count them all together!",
+    "category": "hint"
+  },
+  {
+    "id": "w5_q4",
+    "text": "Question 4. What is the double of 9? That is 9 plus 9.",
+    "category": "question"
+  },
+  {
+    "id": "w5_q4_hint",
+    "text": "Hint: Think of two equal groups of 9. Count them all together!",
+    "category": "hint"
+  },
+  {
+    "id": "w5_q5",
+    "text": "Question 5. What is the double of 11? That is 11 plus 11.",
+    "category": "question"
+  },
+  {
+    "id": "w5_q5_hint",
+    "text": "Hint: Double the tens: 10 plus 10 equals 20. Then double the ones: 1 plus 1 equals 2. Add those two numbers together!",
+    "category": "hint"
+  },
+  {
+    "id": "w5_q6",
+    "text": "Question 6. What is the double of 12? That is 12 plus 12.",
+    "category": "question"
+  },
+  {
+    "id": "w5_q6_hint",
+    "text": "Hint: Double the tens: 10 plus 10 equals 20. Then double the ones: 2 plus 2 equals 4. Add those two numbers together!",
+    "category": "hint"
+  },
+  {
+    "id": "w5_q7",
+    "text": "Question 7. What is the double of 14? That is 14 plus 14.",
+    "category": "question"
+  },
+  {
+    "id": "w5_q7_hint",
+    "text": "Hint: Double the tens: 10 plus 10 equals 20. Then double the ones: 4 plus 4 equals 8. Add those two numbers together!",
+    "category": "hint"
+  },
+  {
+    "id": "w5_q8",
+    "text": "Question 8. What is the double of 15? That is 15 plus 15.",
+    "category": "question"
+  },
+  {
+    "id": "w5_q8_hint",
+    "text": "Hint: Double the tens: 10 plus 10 equals 20. Then double the ones: 5 plus 5 equals 10. Add those two numbers together!",
+    "category": "hint"
+  },
+  {
+    "id": "w5_q9",
+    "text": "Question 9. What is the double of 16? That is 16 plus 16.",
+    "category": "question"
+  },
+  {
+    "id": "w5_q9_hint",
+    "text": "Hint: Double the tens: 10 plus 10 equals 20. Then double the ones: 6 plus 6 equals 12. Add those two numbers together!",
+    "category": "hint"
+  },
+  {
+    "id": "w5_q10",
+    "text": "Question 10. What is the double of 25? That is 25 plus 25.",
+    "category": "question"
+  },
+  {
+    "id": "w5_q10_hint",
+    "text": "Hint: Double the tens: 20 plus 20 equals 40. Then double the ones: 5 plus 5 equals 10. Add those two numbers together!",
+    "category": "hint"
+  },
+  {
+    "id": "world_6",
+    "text": "World 6: Bridge-to-Ten Canyon! Break the small number apart to make the next ten first, then add what is left!",
+    "category": "world"
+  },
+  {
+    "id": "w6_q1",
+    "text": "Question 1. Make a ten to solve 18 plus 4.",
+    "category": "question"
+  },
+  {
+    "id": "w6_q1_hint",
+    "text": "Hint: Bridge to 20! Take 2 from 4 so 18 becomes 20. Now you have 2 left. Add 20 plus 2.",
+    "category": "hint"
+  },
+  {
+    "id": "w6_q2",
+    "text": "Question 2. What is 19 plus 6?",
+    "category": "question"
+  },
+  {
+    "id": "w6_q2_hint",
+    "text": "Hint: Bridge to 20! Take 1 from 6 so 19 becomes 20. Now you have 5 left. Add 20 plus 5.",
+    "category": "hint"
+  },
+  {
+    "id": "w6_q3",
+    "text": "Question 3. Combine 27 and 5.",
+    "category": "question"
+  },
+  {
+    "id": "w6_q3_hint",
+    "text": "Hint: Bridge to 30! Take 3 from 5 so 27 becomes 30. Now you have 2 left. Add 30 plus 2.",
+    "category": "hint"
+  },
+  {
+    "id": "w6_q4",
+    "text": "Question 4. Find the sum of 28 and 6.",
+    "category": "question"
+  },
+  {
+    "id": "w6_q4_hint",
+    "text": "Hint: Bridge to 30! Take 2 from 6 so 28 becomes 30. Now you have 4 left. Add 30 plus 4.",
+    "category": "hint"
+  },
+  {
+    "id": "w6_q5",
+    "text": "Question 5. What is 29 plus 3?",
+    "category": "question"
+  },
+  {
+    "id": "w6_q5_hint",
+    "text": "Hint: Bridge to 30! Take 1 from 3 so 29 becomes 30. Now you have 2 left. Add 30 plus 2.",
+    "category": "hint"
+  },
+  {
+    "id": "w6_q6",
+    "text": "Question 6. Make a ten to solve 36 plus 7.",
+    "category": "question"
+  },
+  {
+    "id": "w6_q6_hint",
+    "text": "Hint: Bridge to 40! Take 4 from 7 so 36 becomes 40. Now you have 3 left. Add 40 plus 3.",
+    "category": "hint"
+  },
+  {
+    "id": "w6_q7",
+    "text": "Question 7. Combine 37 and 5.",
+    "category": "question"
+  },
+  {
+    "id": "w6_q7_hint",
+    "text": "Hint: Bridge to 40! Take 3 from 5 so 37 becomes 40. Now you have 2 left. Add 40 plus 2.",
+    "category": "hint"
+  },
+  {
+    "id": "w6_q8",
+    "text": "Question 8. What is 38 plus 4?",
+    "category": "question"
+  },
+  {
+    "id": "w6_q8_hint",
+    "text": "Hint: Bridge to 40! Take 2 from 4 so 38 becomes 40. Now you have 2 left. Add 40 plus 2.",
+    "category": "hint"
+  },
+  {
+    "id": "w6_q9",
+    "text": "Question 9. Find the sum of 39 and 8.",
+    "category": "question"
+  },
+  {
+    "id": "w6_q9_hint",
+    "text": "Hint: Bridge to 40! Take 1 from 8 so 39 becomes 40. Now you have 7 left. Add 40 plus 7.",
+    "category": "hint"
+  },
+  {
+    "id": "w6_q10",
+    "text": "Question 10. What is 45 plus 7?",
+    "category": "question"
+  },
+  {
+    "id": "w6_q10_hint",
+    "text": "Hint: Bridge to 50! Take 5 from 7 so 45 becomes 50. Now you have 2 left. Add 50 plus 2.",
+    "category": "hint"
+  },
+  {
+    "id": "world_7",
+    "text": "World 7: Carryover Castle! Master regrouping with bigger two-digit numbers all the way up to ninety-nine!",
+    "category": "world"
+  },
+  {
+    "id": "w7_q1",
+    "text": "Question 1. What is 48 plus 6?",
+    "category": "question"
+  },
+  {
+    "id": "w7_q1_hint",
+    "text": "Hint: Bridge to 50! Take 2 from 6 so 48 becomes 50. Now you have 4 left. Add 50 plus 4.",
+    "category": "hint"
+  },
+  {
+    "id": "w7_q2",
+    "text": "Question 2. Find the sum of 49 and 4.",
+    "category": "question"
+  },
+  {
+    "id": "w7_q2_hint",
+    "text": "Hint: Bridge to 50! Take 1 from 4 so 49 becomes 50. Now you have 3 left. Add 50 plus 3.",
+    "category": "hint"
+  },
+  {
+    "id": "w7_q3",
+    "text": "Question 3. Combine 56 and 6.",
+    "category": "question"
+  },
+  {
+    "id": "w7_q3_hint",
+    "text": "Hint: Bridge to 60! Take 4 from 6 so 56 becomes 60. Now you have 2 left. Add 60 plus 2.",
+    "category": "hint"
+  },
+  {
+    "id": "w7_q4",
+    "text": "Question 4. What is 57 plus 8?",
+    "category": "question"
+  },
+  {
+    "id": "w7_q4_hint",
+    "text": "Hint: Bridge to 60! Take 3 from 8 so 57 becomes 60. Now you have 5 left. Add 60 plus 5.",
+    "category": "hint"
+  },
+  {
+    "id": "w7_q5",
+    "text": "Question 5. Find the sum of 64 and 9.",
+    "category": "question"
+  },
+  {
+    "id": "w7_q5_hint",
+    "text": "Hint: Bridge to 70! Take 6 from 9 so 64 becomes 70. Now you have 3 left. Add 70 plus 3.",
+    "category": "hint"
+  },
+  {
+    "id": "w7_q6",
+    "text": "Question 6. Combine 68 and 7.",
+    "category": "question"
+  },
+  {
+    "id": "w7_q6_hint",
+    "text": "Hint: Bridge to 70! Take 2 from 7 so 68 becomes 70. Now you have 5 left. Add 70 plus 5.",
+    "category": "hint"
+  },
+  {
+    "id": "w7_q7",
+    "text": "Question 7. What is 73 plus 8?",
+    "category": "question"
+  },
+  {
+    "id": "w7_q7_hint",
+    "text": "Hint: Bridge to 80! Take 7 from 8 so 73 becomes 80. Now you have 1 left. Add 80 plus 1.",
+    "category": "hint"
+  },
+  {
+    "id": "w7_q8",
+    "text": "Question 8. Find the sum of 79 and 5.",
+    "category": "question"
+  },
+  {
+    "id": "w7_q8_hint",
+    "text": "Hint: Bridge to 80! Take 1 from 5 so 79 becomes 80. Now you have 4 left. Add 80 plus 4.",
+    "category": "hint"
+  },
+  {
+    "id": "w7_q9",
+    "text": "Question 9. Combine 86 and 7.",
+    "category": "question"
+  },
+  {
+    "id": "w7_q9_hint",
+    "text": "Hint: Bridge to 90! Take 4 from 7 so 86 becomes 90. Now you have 3 left. Add 90 plus 3.",
+    "category": "hint"
+  },
+  {
+    "id": "w7_q10",
+    "text": "Question 10. What is 88 plus 5?",
+    "category": "question"
+  },
+  {
+    "id": "w7_q10_hint",
+    "text": "Hint: Bridge to 90! Take 2 from 5 so 88 becomes 90. Now you have 3 left. Add 90 plus 3.",
+    "category": "hint"
+  },
+  {
+    "id": "world_8",
+    "text": "World 8: Story Village! Read and listen carefully to Leo and his friends to solve each addition story!",
+    "category": "world"
+  },
+  {
+    "id": "w8_q1",
+    "text": "Question 1. Leo has 23 apples and picks 6 more. How many apples does he have?",
+    "category": "question"
+  },
+  {
+    "id": "w8_q1_hint",
+    "text": "Hint: Start at 23 and add the ones. Three plus six equals nine. Now put 20 and nine together!",
+    "category": "hint"
+  },
+  {
+    "id": "w8_q2",
+    "text": "Question 2. Mia collected 19 gems and found 7 more. How many gems does she have in total?",
+    "category": "question"
+  },
+  {
+    "id": "w8_q2_hint",
+    "text": "Hint: Take one gem from seven to turn 19 into 20. That leaves six gems. Now add 20 plus six!",
+    "category": "hint"
+  },
+  {
+    "id": "w8_q3",
+    "text": "Question 3. Twenty-nine frogs sat on a log, and three more hopped on. How many frogs are there now?",
+    "category": "question"
+  },
+  {
+    "id": "w8_q3_hint",
+    "text": "Hint: 29 needs just one to reach 30. Take one from three, leaving two. Now add 30 plus two!",
+    "category": "hint"
+  },
+  {
+    "id": "w8_q4",
+    "text": "Question 4. Sam read 34 pages yesterday and 5 pages today. How many pages did he read altogether?",
+    "category": "question"
+  },
+  {
+    "id": "w8_q4_hint",
+    "text": "Hint: Keep the 30 safe and add the ones. Four plus five equals nine. Put them together!",
+    "category": "hint"
+  },
+  {
+    "id": "w8_q5",
+    "text": "Question 5. A baker baked 48 muffins, and then baked 5 more. How many muffins are there in all?",
+    "category": "question"
+  },
+  {
+    "id": "w8_q5_hint",
+    "text": "Hint: Bridge to 50! Take two from five to turn 48 into 50. Then add the leftover three!",
+    "category": "hint"
+  },
+  {
+    "id": "w8_q6",
+    "text": "Question 6. Leo had 52 stickers and won 8 more. How many stickers does Leo have now?",
+    "category": "question"
+  },
+  {
+    "id": "w8_q6_hint",
+    "text": "Hint: Look at the ones place. Two plus eight makes ten! Now add 50 plus ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w8_q7",
+    "text": "Question 7. Two baskets each hold 15 berries. How many berries are there in all?",
+    "category": "question"
+  },
+  {
+    "id": "w8_q7_hint",
+    "text": "Hint: Use Doubles! Double ten is 20, and double five is ten. Now add 20 plus ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w8_q8",
+    "text": "Question 8. There are 67 stars in the sky, and four more appear. How many stars are there now?",
+    "category": "question"
+  },
+  {
+    "id": "w8_q8_hint",
+    "text": "Hint: 67 needs three to make 70. Take three from four, leaving one. Now add 70 plus one!",
+    "category": "hint"
+  },
+  {
+    "id": "w8_q9",
+    "text": "Question 9. A train has 74 passengers and six more board. How many passengers are on the train?",
+    "category": "question"
+  },
+  {
+    "id": "w8_q9_hint",
+    "text": "Hint: Four plus six makes ten! Add that ten to 70 to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w8_q10",
+    "text": "Question 10. Kai collected 83 shells and found nine more on the beach. How many shells does Kai have?",
+    "category": "question"
+  },
+  {
+    "id": "w8_q10_hint",
+    "text": "Hint: Adding nine is super easy! Add ten to 83 to get 93, then step back one!",
+    "category": "hint"
+  },
+  {
+    "id": "world_9",
+    "text": "World 9: Mystery Chest Cavern! A sneaky number is hiding in the chest. Count up to discover what is inside!",
+    "category": "world"
+  },
+  {
+    "id": "w9_q1",
+    "text": "Question 1. 12 plus what number equals 16?",
+    "category": "question"
+  },
+  {
+    "id": "w9_q1_hint",
+    "text": "Hint: Start at 12 and count forward until you reach 16. The number of jumps is the missing addend!",
+    "category": "hint"
+  },
+  {
+    "id": "w9_q2",
+    "text": "Question 2. 15 plus what number equals 20?",
+    "category": "question"
+  },
+  {
+    "id": "w9_q2_hint",
+    "text": "Hint: Start at 15 and count forward until you reach 20. The number of jumps is the missing addend!",
+    "category": "hint"
+  },
+  {
+    "id": "w9_q3",
+    "text": "Question 3. 23 plus what number equals 28?",
+    "category": "question"
+  },
+  {
+    "id": "w9_q3_hint",
+    "text": "Hint: Start at 23 and count forward until you reach 28. The number of jumps is the missing addend!",
+    "category": "hint"
+  },
+  {
+    "id": "w9_q4",
+    "text": "Question 4. 28 plus what number equals 30?",
+    "category": "question"
+  },
+  {
+    "id": "w9_q4_hint",
+    "text": "Hint: Start at 28 and count forward until you reach 30. The number of jumps is the missing addend!",
+    "category": "hint"
+  },
+  {
+    "id": "w9_q5",
+    "text": "Question 5. 34 plus what number equals 39?",
+    "category": "question"
+  },
+  {
+    "id": "w9_q5_hint",
+    "text": "Hint: Start at 34 and count forward until you reach 39. The number of jumps is the missing addend!",
+    "category": "hint"
+  },
+  {
+    "id": "w9_q6",
+    "text": "Question 6. 42 plus what number equals 50?",
+    "category": "question"
+  },
+  {
+    "id": "w9_q6_hint",
+    "text": "Hint: Start at 42 and count forward until you reach 50. The number of jumps is the missing addend!",
+    "category": "hint"
+  },
+  {
+    "id": "w9_q7",
+    "text": "Question 7. 48 plus what number equals 53?",
+    "category": "question"
+  },
+  {
+    "id": "w9_q7_hint",
+    "text": "Hint: Start at 48 and count forward until you reach 53. The number of jumps is the missing addend!",
+    "category": "hint"
+  },
+  {
+    "id": "w9_q8",
+    "text": "Question 8. 56 plus what number equals 62?",
+    "category": "question"
+  },
+  {
+    "id": "w9_q8_hint",
+    "text": "Hint: Start at 56 and count forward until you reach 62. The number of jumps is the missing addend!",
+    "category": "hint"
+  },
+  {
+    "id": "w9_q9",
+    "text": "Question 9. 63 plus what number equals 70?",
+    "category": "question"
+  },
+  {
+    "id": "w9_q9_hint",
+    "text": "Hint: Start at 63 and count forward until you reach 70. The number of jumps is the missing addend!",
+    "category": "hint"
+  },
+  {
+    "id": "w9_q10",
+    "text": "Question 10. 79 plus what number equals 85?",
+    "category": "question"
+  },
+  {
+    "id": "w9_q10_hint",
+    "text": "Hint: Start at 79 and count forward until you reach 85. The number of jumps is the missing addend!",
+    "category": "hint"
+  },
+  {
+    "id": "world_10",
+    "text": "World 10: Grand Champion Arena! Use every strategy you learned — doubles, make a ten, missing addends, and regrouping — to become an Addition Champion!",
+    "category": "world"
+  },
+  {
+    "id": "w10_q1",
+    "text": "Question 1. What is the double of 18? That is 18 plus 18.",
+    "category": "question"
+  },
+  {
+    "id": "w10_q1_hint",
+    "text": "Hint: Double the tens: 10 plus 10 equals 20. Then double the ones: 8 plus 8 equals 16. Add those two numbers together!",
+    "category": "hint"
+  },
+  {
+    "id": "w10_q2",
+    "text": "Question 2. What is the double of 35? That is 35 plus 35.",
+    "category": "question"
+  },
+  {
+    "id": "w10_q2_hint",
+    "text": "Hint: Double the tens: 30 plus 30 equals 60. Then double the ones: 5 plus 5 equals 10. Add those two numbers together!",
+    "category": "hint"
+  },
+  {
+    "id": "w10_q3",
+    "text": "Question 3. Make a ten to solve 47 plus 6.",
+    "category": "question"
+  },
+  {
+    "id": "w10_q3_hint",
+    "text": "Hint: Bridge to 50! Take 3 from 6 so 47 becomes 50. Now you have 3 left. Add 50 plus 3.",
+    "category": "hint"
+  },
+  {
+    "id": "w10_q4",
+    "text": "Question 4. Find the sum of 58 and 7.",
+    "category": "question"
+  },
+  {
+    "id": "w10_q4_hint",
+    "text": "Hint: Bridge to 60! Take 2 from 7 so 58 becomes 60. Now you have 5 left. Add 60 plus 5.",
+    "category": "hint"
+  },
+  {
+    "id": "w10_q5",
+    "text": "Question 5. Combine 66 and 8.",
+    "category": "question"
+  },
+  {
+    "id": "w10_q5_hint",
+    "text": "Hint: Bridge to 70! Take 4 from 8 so 66 becomes 70. Now you have 4 left. Add 70 plus 4.",
+    "category": "hint"
+  },
+  {
+    "id": "w10_q6",
+    "text": "Question 6. What is 77 plus 5?",
+    "category": "question"
+  },
+  {
+    "id": "w10_q6_hint",
+    "text": "Hint: Bridge to 80! Take 3 from 5 so 77 becomes 80. Now you have 2 left. Add 80 plus 2.",
+    "category": "hint"
+  },
+  {
+    "id": "w10_q7",
+    "text": "Question 7. Make a ten to solve 81 plus 9.",
+    "category": "question"
+  },
+  {
+    "id": "w10_q7_hint",
+    "text": "Hint: Look at the ones place. 1 plus 9 equals ten! Combine 80 and ten to reach the next friendly ten!",
+    "category": "hint"
+  },
+  {
+    "id": "w10_q8",
+    "text": "Question 8. 84 plus what number equals 92?",
+    "category": "question"
+  },
+  {
+    "id": "w10_q8_hint",
+    "text": "Hint: Start at 84 and count forward until you reach 92. The number of jumps is the missing addend!",
+    "category": "hint"
+  },
+  {
+    "id": "w10_q9",
+    "text": "Question 9. Leo scored 89 points and won six bonus points. What is his total score?",
+    "category": "question"
+  },
+  {
+    "id": "w10_q9_hint",
+    "text": "Hint: 89 needs one to reach 90. Take one from six, leaving five. Now add 90 plus five!",
+    "category": "hint"
+  },
+  {
+    "id": "w10_q10",
+    "text": "Question 10. What is 91 plus 8?",
+    "category": "question"
+  },
+  {
+    "id": "w10_q10_hint",
+    "text": "Hint: Keep the 9 tens, which is 90. Add the ones: 1 plus 8 equals 9. Now put 90 and 9 together!",
+    "category": "hint"
+  }
+]
